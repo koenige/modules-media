@@ -46,3 +46,8 @@
 /* 2026-10-01-2 */	UPDATE /*_PREFIX_*/media m INNER JOIN /*_PREFIX_*/media parent ON m.main_medium_id = parent.medium_id INNER JOIN /*_PREFIX_*/filetypes ft ON m.filetype_id = ft.filetype_id SET m.filename = CONCAT(parent.filename, '/', m.filename) WHERE m.filename NOT LIKE '%/%' AND m.main_medium_id IS NOT NULL AND parent.filename != '' AND ft.filetype IN ('youtube', 'twitch');
 /* 2026-10-02-1 */	UPDATE /*_PREFIX_*/media SET parameters = REGEXP_REPLACE(parameters, '&amp;rs=[^&]*', '') WHERE parameters LIKE '%&amp;rs=%';
 /* 2026-10-02-2 */	UPDATE /*_PREFIX_*/media SET parameters = NULL WHERE parameters IS NOT NULL AND TRIM(BOTH '&' FROM parameters) = '';
+/* 2026-11-21-1 */	UPDATE categories SET `parameters` = REPLACE(`parameters`, '&administer=', '&media_access_administer=') WHERE `parameters` LIKE '%&administer=%';
+/* 2026-11-21-2 */	UPDATE categories SET `parameters` = REPLACE(`parameters`, '&delete=', '&media_access_delete=') WHERE `parameters` LIKE '%&delete=%';
+/* 2026-11-21-3 */	UPDATE categories SET `parameters` = REPLACE(`parameters`, '&read=', '&media_access_read=') WHERE `parameters` LIKE '%&read=%';
+/* 2026-11-21-4 */	UPDATE categories SET `parameters` = REPLACE(`parameters`, '&write=', '&media_access_edit=') WHERE `parameters` LIKE '%&write=%';
+/* 2026-11-21-5 */	INSERT INTO categories (`category`, `description`, `main_category_id`, `path`, `parameters`, `sequence`, `last_update`) VALUES ('Access', NULL, NULL, 'access', '&alias=access', NULL, NOW());
