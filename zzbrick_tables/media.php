@@ -224,12 +224,12 @@ if ($crop) {
 	$zz['fields'][36]['if'][2]['hide_in_form'] = true;
 	$zz['fields'][36]['if'][3]['hide_in_form'] = true;
 	$zz['fields'][36]['options'] = [
-		'center' => ['action' => 'crop_center'],
-		'top' => ['action' => 'crop_top'],
-		'right' => ['action' => 'crop_right'],
-		'bottom' => ['action' => 'crop_bottom'],
-		'left' => ['action' => 'crop_left'],
-		'custom' => ['action' => 'crop_custom']
+		'center' => ['zzform_image' => ['action' => 'crop_center']],
+		'top' => ['zzform_image' => ['action' => 'crop_top']],
+		'right' => ['zzform_image' => ['action' => 'crop_right']],
+		'bottom' => ['zzform_image' => ['action' => 'crop_bottom']],
+		'left' => ['zzform_image' => ['action' => 'crop_left']],
+		'custom' => ['zzform_image' => ['action' => 'crop_custom']]
 	];
 	// uploaded files only: parameters holds custom crop data when clipping is "custom"
 	$zz['fields'][36]['if'][4]['dependent_fields'][40]['if_selected'] = 'custom';
