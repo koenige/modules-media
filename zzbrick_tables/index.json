@@ -1,4 +1,10 @@
 {
+    "downloads": {
+        "title": "Downloads"
+    },
+    "downloads_media": {
+        "title": "Media in Downloads"
+    },
     "filetypes": {
         "title": "Filetypes"
     },

@@ -11,6 +11,39 @@
  */
 
 
+-- downloads --
+CREATE TABLE `downloads` (
+  `download_id` int unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(127) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `access_token` varchar(32) CHARACTER SET latin1 COLLATE latin1_general_cs NOT NULL,
+  `valid_from` datetime NOT NULL,
+  `valid_until` datetime NOT NULL,
+  `download_count` int unsigned NOT NULL DEFAULT '0',
+  `last_download` datetime DEFAULT NULL,
+  `created` datetime NOT NULL,
+  `last_update` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`download_id`),
+  UNIQUE KEY `access_token` (`access_token`),
+  KEY `valid_until` (`valid_until`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+-- downloads_media --
+CREATE TABLE `downloads_media` (
+  `download_medium_id` int unsigned NOT NULL AUTO_INCREMENT,
+  `download_id` int unsigned NOT NULL,
+  `medium_id` int unsigned NOT NULL,
+  `last_update` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`download_medium_id`),
+  UNIQUE KEY `download_id_medium_id` (`download_id`,`medium_id`),
+  KEY `medium_id` (`medium_id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO _relations (`master_db`, `master_table`, `master_field`, `detail_db`, `detail_table`, `detail_id_field`, `detail_field`, `delete`) VALUES ((SELECT DATABASE()), 'downloads', 'download_id', (SELECT DATABASE()), 'downloads_media', 'download_medium_id', 'download_id', 'delete');
+INSERT INTO _relations (`master_db`, `master_table`, `master_field`, `detail_db`, `detail_table`, `detail_id_field`, `detail_field`, `delete`) VALUES ((SELECT DATABASE()), 'media', 'medium_id', (SELECT DATABASE()), 'downloads_media', 'download_medium_id', 'medium_id', 'delete');
+
+
 -- filetypes --
 CREATE TABLE `filetypes` (
   `filetype_id` int unsigned NOT NULL AUTO_INCREMENT,

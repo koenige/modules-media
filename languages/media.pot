@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- media module\n"
-"POT-Creation-Date: 2026-10-24 10:21+0000\n"
+"POT-Creation-Date: 2026-12-16 09:54+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -163,6 +163,7 @@ msgstr ""
 
 #: templates/mediuminfo.template.txt:38
 #: zzbrick_request/filedownload.inc.php:77
+#: zzbrick_tables/downloads.php:27
 #: zzbrick_tables/media.php:181
 msgid "Description"
 msgstr ""
@@ -259,6 +260,7 @@ msgid "Display as Table"
 msgstr ""
 
 #: zzbrick_forms/media.php:400
+#: zzbrick_tables/downloads-media.php:23
 msgid "Download"
 msgstr ""
 
@@ -267,6 +269,7 @@ msgid "Download files in ZIP archive"
 msgstr ""
 
 #: zzbrick_request/filedownload.inc.php:76
+#: zzbrick_tables/downloads.php:23
 #: zzbrick_tables/media.php:169
 msgid "Title"
 msgstr ""
@@ -319,15 +322,66 @@ msgstr ""
 msgid "Web image"
 msgstr ""
 
+#: zzbrick_tables/downloads.php:16
+#: zzbrick_tables/downloads.php:64
+msgid "Downloads"
+msgstr ""
+
+#: zzbrick_tables/downloads.php:19
+#: zzbrick_tables/downloads-media.php:19
 #: zzbrick_tables/media.php:18
 #: zzbrick_tables/media-access.php:19
 #: zzbrick_tables/media-categories.php:19
 msgid "ID"
 msgstr ""
 
+#: zzbrick_tables/downloads.php:34
+msgid "Access Token"
+msgstr ""
+
+#: zzbrick_tables/downloads.php:42
+msgid "Valid From"
+msgstr ""
+
+#: zzbrick_tables/downloads.php:49
+msgid "Valid Until"
+msgstr ""
+
+#: zzbrick_tables/downloads.php:54
+msgid "The download period must end after it starts."
+msgstr ""
+
+#: zzbrick_tables/downloads.php:57
+msgid "Media"
+msgstr ""
+
+#: zzbrick_tables/downloads.php:70
+msgid "Last Download"
+msgstr ""
+
+#: zzbrick_tables/downloads.php:78
+msgid "Created"
+msgstr ""
+
+#: zzbrick_tables/downloads.php:85
+#: zzbrick_tables/downloads-media.php:61
+#: zzbrick_tables/media-access.php:54
+#: zzbrick_tables/media-categories.php:63
+msgid "Last update"
+msgstr ""
+
+#: zzbrick_tables/downloads-media.php:16
+msgid "Media in Downloads"
+msgstr ""
+
+#: zzbrick_tables/downloads-media.php:32
 #: zzbrick_tables/media.php:36
 #: zzbrick_tables/media-categories.php:28
 msgid "Medium"
+msgstr ""
+
+#: zzbrick_tables/downloads-media.php:46
+msgid "Preview"
 msgstr ""
 
 #: zzbrick_tables/media.php:128
@@ -475,11 +529,6 @@ msgstr ""
 
 #: zzbrick_tables/media-access.php:42
 msgid "Access"
-msgstr ""
-
-#: zzbrick_tables/media-access.php:54
-#: zzbrick_tables/media-categories.php:63
-msgid "Last update"
 msgstr ""
 
 #: zzbrick_tables/media-categories.php:16
