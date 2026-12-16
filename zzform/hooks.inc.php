@@ -87,3 +87,48 @@ function mf_media_hook_rename_folder($ops) {
 			zzform_update('media', ['medium_id' => $medium_id]);
 	}
 }
+
+/**
+ * send download link to recipient, record is only saved if mail was sent
+ *
+ * @param array $ops
+ * @return array
+ */
+function mf_media_hook_downloadlink_mail($ops) {
+	$recipient = $ops['record_new'][0];
+	$sql = 'SELECT download_id, title, access_token, valid_until
+			, DATE(valid_until) AS valid_until_date
+			, TIME_FORMAT(valid_until, "%%H:%%i") AS valid_until_time
+		FROM /*_PREFIX_*/downloads
+		WHERE download_id = %d';
+	$sql = sprintf($sql, $recipient['download_id']);
+	$download = wrap_db_fetch($sql);
+	if (!$download) return [];
+	if ($download['valid_until'] < date('Y-m-d H:i:s')) {
+		$change['no_validation'] = true;
+		$change['validation_fields'][0]['e_mail'] = [
+			'class' => 'error',
+			'_msg' => 'This download link has expired.'
+		];
+		return $change;
+	}
+
+	$download['recipient'] = $recipient['recipient'] ?? '';
+	$download['message'] = $recipient['message'] ?? '';
+	$download['url'] = wrap_path('media_downloadlink', $download['access_token'], ['absolute' => true]);
+	$download['valid_until_date'] = wrap_date_plain($download['valid_until_date']);
+
+	$mail['to']['e_mail'] = $recipient['e_mail'];
+	if ($download['recipient'])
+		$mail['to']['name'] = $download['recipient'];
+	$mail['message'] = wrap_template('downloadlink-mail', $download);
+	if (!wrap_mail($mail)) {
+		$change['no_validation'] = true;
+		$change['validation_fields'][0]['e_mail'] = [
+			'class' => 'error',
+			'_msg' => 'The mail could not be sent.'
+		];
+		return $change;
+	}
+	return [];
+}

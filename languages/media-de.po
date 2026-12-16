@@ -11,7 +11,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project – Media Module\n"
-"POT-Creation-Date: 2026-12-16 10:45+0000\n"
+"POT-Creation-Date: 2026-12-16 12:07+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Gustaf Mossakowski <gustaf@koenige.org>\n"
 "Language-Team: \n"
@@ -33,7 +33,7 @@ msgstr "Das Medium wurde beschnitten."
 msgid "Folder"
 msgstr "Ordner"
 
-#: media/download.inc.php:72 templates/downloadlink.template.txt:18
+#: media/download.inc.php:72 templates/downloadlink.template.txt:19
 #: zzbrick_tables/downloads.php:23 zzbrick_tables/media.php:169
 msgid "Title"
 msgstr "Titel"
@@ -61,27 +61,48 @@ msgstr "Uhrzeit"
 msgid "MD5 Hash"
 msgstr "MD5 Hash"
 
-#: templates/downloadlink.template.txt:19 templates/folderinfo.template.txt:22
+#: templates/downloadlink.template.txt:20 templates/folderinfo.template.txt:22
 #: templates/mediuminfo.template.txt:58 zzbrick_tables/media.php:310
 msgid "Filetype"
 msgstr "Dateityp"
 
-#: templates/downloadlink.template.txt:20 templates/folderinfo.template.txt:23
+#: templates/downloadlink.template.txt:21 templates/folderinfo.template.txt:23
 #: templates/mediuminfo.template.txt:56 zzbrick_tables/media.php:332
 msgid "Filesize"
 msgstr "Dateigröße"
 
-#: templates/downloadlink.template.txt:35
+#: templates/downloadlink.template.txt:36
 msgid "Download all files as ZIP archive (%s)"
 msgstr "Alle Dateien als ZIP-Archiv herunterladen (%s)"
 
-#: templates/downloadlink.template.txt:37
+#: templates/downloadlink.template.txt:38
+#: templates/downloadlink-mail.template.txt:27
 msgid "This link is valid until %s, %s."
 msgstr "Dieser Link ist bis zum %s, %s gültig."
 
-#: templates/downloadlink.template.txt:40
+#: templates/downloadlink.template.txt:41
 msgid "There are no files available for download."
 msgstr "Es stehen keine Dateien zum Herunterladen zur Verfügung."
+
+#: templates/downloadlink-mail.template.txt:11
+msgid "Files for download: %s"
+msgstr "Dateien zum Herunterladen: %s"
+
+#: templates/downloadlink-mail.template.txt:14
+msgid "Hello %s,"
+msgstr "Guten Tag %s,"
+
+#: templates/downloadlink-mail.template.txt:16
+msgid "Hello,"
+msgstr "Guten Tag,"
+
+#: templates/downloadlink-mail.template.txt:23
+msgid "You can download the files for “%s” here:"
+msgstr "Die Dateien für „%s“ können Sie hier herunterladen:"
+
+#: templates/downloadlink-mail.template.txt:29
+msgid "Best regards,"
+msgstr "Mit freundlichen Grüßen,"
 
 #: templates/embed.template.txt:13
 msgid "Yes, I’d like this content to be embedded directly on this website."
@@ -303,6 +324,7 @@ msgid "Display as Table"
 msgstr "Darstellung als Tabelle"
 
 #: zzbrick_forms/media.php:418 zzbrick_tables/downloads-media.php:23
+#: zzbrick_tables/downloads-recipients.php:24
 msgid "Download"
 msgstr "Herunterladen"
 
@@ -310,7 +332,7 @@ msgstr "Herunterladen"
 msgid "Download files in ZIP archive"
 msgstr "Dateien im ZIP-Archiv herunterladen"
 
-#: zzbrick_request/downloadlink.inc.php:39
+#: zzbrick_request/downloadlink.inc.php:39 zzform/hooks.inc.php:111
 msgid "This download link has expired."
 msgstr "Dieser Download-Link ist abgelaufen."
 
@@ -355,8 +377,8 @@ msgid "Downloads"
 msgstr "Downloads"
 
 #: zzbrick_tables/downloads.php:19 zzbrick_tables/downloads-media.php:19
-#: zzbrick_tables/media.php:18 zzbrick_tables/media-access.php:19
-#: zzbrick_tables/media-categories.php:19
+#: zzbrick_tables/downloads-recipients.php:20 zzbrick_tables/media.php:18
+#: zzbrick_tables/media-access.php:19 zzbrick_tables/media-categories.php:19
 msgid "ID"
 msgstr "ID"
 
@@ -389,9 +411,14 @@ msgid "Created"
 msgstr "Erstellt"
 
 #: zzbrick_tables/downloads.php:86 zzbrick_tables/downloads-media.php:61
+#: zzbrick_tables/downloads-recipients.php:56
 #: zzbrick_tables/media-access.php:54 zzbrick_tables/media-categories.php:63
 msgid "Last update"
 msgstr "Stand"
+
+#: zzbrick_tables/downloads.php:96
+msgid "Send by Mail"
+msgstr "Per E-Mail senden"
 
 #: zzbrick_tables/downloads-media.php:16
 msgid "Media in Downloads"
@@ -405,6 +432,30 @@ msgstr "Medium"
 #: zzbrick_tables/downloads-media.php:46
 msgid "Preview"
 msgstr "Vorschau"
+
+#: zzbrick_tables/downloads-recipients.php:17
+msgid "Recipients of Downloads"
+msgstr "Empfänger der Downloads"
+
+#: zzbrick_tables/downloads-recipients.php:33
+msgid "Name"
+msgstr "Name"
+
+#: zzbrick_tables/downloads-recipients.php:38
+msgid "E-Mail"
+msgstr "E-Mail"
+
+#: zzbrick_tables/downloads-recipients.php:43
+msgid "Personal Message"
+msgstr "Persönliche Nachricht"
+
+#: zzbrick_tables/downloads-recipients.php:47
+msgid "Appears in the mail above the link."
+msgstr "Wird in der E-Mail über dem Link angezeigt."
+
+#: zzbrick_tables/downloads-recipients.php:49
+msgid "Sent"
+msgstr "Versendet"
 
 #: zzbrick_tables/media.php:128
 msgid "Thumbnail"
@@ -581,3 +632,7 @@ msgstr "Die Schnittkoordinaten können nicht festgelegt werden"
 #: zzform/hooks.inc.php:30
 msgid "There’s no YouTube video with this code"
 msgstr "Zu diesem Code gibt es kein YouTube-Video."
+
+#: zzform/hooks.inc.php:129
+msgid "The mail could not be sent."
+msgstr "Die E-Mail konnte nicht versendet werden."

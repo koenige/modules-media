@@ -1,0 +1,31 @@
+# media module
+# Mail template for sending a download link
+#
+# Part of »Zugzwang Project«
+# https://www.zugzwang.org/modules/media
+#
+# @author Gustaf Mossakowski <gustaf@koenige.org>
+# @copyright Copyright © 2026 Gustaf Mossakowski
+# @license http://opensource.org/licenses/lgpl-3.0.html LGPL-3.0
+#
+Subject: %%% text "Files for download: %s" title %%%
+
+%%% if recipient %%%
+%%% text "Hello %s," recipient %%%
+%%% else %%%
+%%% text Hello, %%%
+%%% endif %%%
+%%% if message %%%
+
+%%% item message format=wordwrap %%%
+%%% endif %%%
+
+%%% text "You can download the files for “%s” here:" title %%%
+
+%%% item url %%%
+
+%%% text "This link is valid until %s, %s." valid_until_date valid_until_time %%%
+
+%%% text Best regards, %%% 
+%%% setting project %%% 
+%%% setting host_base %%%

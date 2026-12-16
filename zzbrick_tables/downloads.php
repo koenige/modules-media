@@ -92,3 +92,6 @@ $zz['sql'] = 'SELECT /*_PREFIX_*/downloads.*
 	FROM /*_PREFIX_*/downloads
 ';
 $zz['sqlorder'] = ' ORDER BY valid_until DESC, title';
+
+$zz['details'][1]['title'] = 'Send by Mail';
+$zz['details'][1]['link'] = 'downloads-recipients?where[download_id]=';

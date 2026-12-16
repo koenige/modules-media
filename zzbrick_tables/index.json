@@ -5,6 +5,9 @@
     "downloads_media": {
         "title": "Media in Downloads"
     },
+    "downloads_recipients": {
+        "title": "Recipients of Downloads"
+    },
     "filetypes": {
         "title": "Filetypes"
     },

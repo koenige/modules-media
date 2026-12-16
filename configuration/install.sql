@@ -44,6 +44,22 @@ INSERT INTO _relations (`master_db`, `master_table`, `master_field`, `detail_db`
 INSERT INTO _relations (`master_db`, `master_table`, `master_field`, `detail_db`, `detail_table`, `detail_id_field`, `detail_field`, `delete`) VALUES ((SELECT DATABASE()), 'media', 'medium_id', (SELECT DATABASE()), 'downloads_media', 'download_medium_id', 'medium_id', 'delete');
 
 
+-- downloads_recipients --
+CREATE TABLE `downloads_recipients` (
+  `download_recipient_id` int unsigned NOT NULL AUTO_INCREMENT,
+  `download_id` int unsigned NOT NULL,
+  `recipient` varchar(127) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `e_mail` varchar(127) CHARACTER SET latin1 COLLATE latin1_general_ci NOT NULL,
+  `message` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `sent` datetime NOT NULL,
+  `last_update` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`download_recipient_id`),
+  KEY `download_id` (`download_id`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO _relations (`master_db`, `master_table`, `master_field`, `detail_db`, `detail_table`, `detail_id_field`, `detail_field`, `delete`) VALUES ((SELECT DATABASE()), 'downloads', 'download_id', (SELECT DATABASE()), 'downloads_recipients', 'download_recipient_id', 'download_id', 'delete');
+
+
 -- filetypes --
 CREATE TABLE `filetypes` (
   `filetype_id` int unsigned NOT NULL AUTO_INCREMENT,
