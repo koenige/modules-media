@@ -35,7 +35,7 @@ $zz['fields'][4]['title'] = 'Access Token';
 $zz['fields'][4]['field_name'] = 'access_token';
 $zz['fields'][4]['type'] = 'identifier';
 $zz['fields'][4]['fields'] = ['access_token'];
-$zz['fields'][4]['identifier']['random_hash'] = 32;
+$zz['fields'][4]['identifier']['random_hash'] = 16;
 $zz['fields'][4]['character_set'] = 'latin1';
 $zz['fields'][4]['hide_in_list'] = true;
 
