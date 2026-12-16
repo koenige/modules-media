@@ -95,3 +95,4 @@ $zz['sqlorder'] = ' ORDER BY valid_until DESC, title';
 
 $zz['details'][1]['title'] = 'Send by Mail';
 $zz['details'][1]['link'] = 'downloads-recipients?where[download_id]=';
+$zz['details'][1]['referer'] = true;
