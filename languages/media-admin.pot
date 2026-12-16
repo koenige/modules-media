@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- media module\n"
-"POT-Creation-Date: 2026-12-16 09:54+0000\n"
+"POT-Creation-Date: 2026-12-16 10:28+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -45,22 +45,26 @@ msgid "Download files"
 msgstr ""
 
 #: configuration/routes.cfg:23
+msgid "Download selected files via time-limited link"
+msgstr ""
+
+#: configuration/routes.cfg:28
 msgid "Import files"
 msgstr ""
 
-#: configuration/routes.cfg:29
+#: configuration/routes.cfg:34
 msgid "Internal media folders on website"
 msgstr ""
 
-#: configuration/routes.cfg:33
+#: configuration/routes.cfg:38
 msgid "Media"
 msgstr ""
 
-#: configuration/routes.cfg:34
+#: configuration/routes.cfg:39
 msgid "All images, documents, and videos"
 msgstr ""
 
-#: configuration/routes.cfg:38
+#: configuration/routes.cfg:43
 msgid "Internal media folders on website, specific folder"
 msgstr ""
 
@@ -133,146 +137,150 @@ msgid "Use croppr.js for images"
 msgstr ""
 
 #: configuration/settings.cfg:98
+msgid "Media folder for files that are only available via download links"
+msgstr ""
+
+#: configuration/settings.cfg:103
 msgid "Size of downloads image"
 msgstr ""
 
-#: configuration/settings.cfg:102
+#: configuration/settings.cfg:107
 msgid "Default number of days a download link stays valid"
 msgstr ""
 
-#: configuration/settings.cfg:107
+#: configuration/settings.cfg:112
 msgid "Suffix variant for database files (multiple uploads)"
 msgstr ""
 
-#: configuration/settings.cfg:111
+#: configuration/settings.cfg:116
 msgid "Show date in caption of images"
 msgstr ""
 
-#: configuration/settings.cfg:116
+#: configuration/settings.cfg:121
 msgid "Folder where media files are saved"
 msgstr ""
 
-#: configuration/settings.cfg:121
+#: configuration/settings.cfg:126
 msgid "Maximum value for sequence of folder, for batch creation"
 msgstr ""
 
-#: configuration/settings.cfg:126
+#: configuration/settings.cfg:131
 msgid "Folder where original media files are saved (optional, default is all files in same folder)"
 msgstr ""
 
-#: configuration/settings.cfg:131
+#: configuration/settings.cfg:136
 msgid "Size of images for gallery on page"
 msgstr ""
 
-#: configuration/settings.cfg:134
+#: configuration/settings.cfg:139
 msgid "2x size of images for gallery on page for higher resolution screens"
 msgstr ""
 
-#: configuration/settings.cfg:137
+#: configuration/settings.cfg:142
 msgid "Include videos in the images list (e.g. for galleries) even when no preview thumbnail exists"
 msgstr ""
 
-#: configuration/settings.cfg:141
+#: configuration/settings.cfg:146
 msgid "Folder from where files can be imported"
 msgstr ""
 
-#: configuration/settings.cfg:146
+#: configuration/settings.cfg:151
 msgid "Link big image in all single image templates if bigger size available"
 msgstr ""
 
-#: configuration/settings.cfg:151
+#: configuration/settings.cfg:156
 msgid "Size of preview image for news module and others"
 msgstr ""
 
-#: configuration/settings.cfg:156
+#: configuration/settings.cfg:161
 msgid "Extension for original file"
 msgstr ""
 
-#: configuration/settings.cfg:160
+#: configuration/settings.cfg:165
 msgid "Standard position of top image on page"
 msgstr ""
 
-#: configuration/settings.cfg:164
+#: configuration/settings.cfg:169
 msgid "Standard size of images on page"
 msgstr ""
 
-#: configuration/settings.cfg:167
+#: configuration/settings.cfg:172
 msgid "2x standard size of images on page for higher resolution screens"
 msgstr ""
 
-#: configuration/settings.cfg:170
+#: configuration/settings.cfg:175
 msgid "Preview image for media module"
 msgstr ""
 
-#: configuration/settings.cfg:176
+#: configuration/settings.cfg:181
 msgid "Preview image for news module"
 msgstr ""
 
-#: configuration/settings.cfg:182
+#: configuration/settings.cfg:187
 msgid "Small image"
 msgstr ""
 
-#: configuration/settings.cfg:188
+#: configuration/settings.cfg:193
 msgid "Medium image"
 msgstr ""
 
-#: configuration/settings.cfg:194
+#: configuration/settings.cfg:199
 msgid "Large image"
 msgstr ""
 
-#: configuration/settings.cfg:200
+#: configuration/settings.cfg:205
 msgid "Extra large image"
 msgstr ""
 
-#: configuration/settings.cfg:206
+#: configuration/settings.cfg:211
 msgid "Media size paths that were removed and now redirect to a file of a different size, for old crawlers"
 msgstr ""
 
-#: configuration/settings.cfg:211
+#: configuration/settings.cfg:216
 msgid "Standard position of media elements on website (left, center, right, etc.)"
 msgstr ""
 
-#: configuration/settings.cfg:214
+#: configuration/settings.cfg:219
 msgid "Allow to tag a medium"
 msgstr ""
 
-#: configuration/settings.cfg:218
+#: configuration/settings.cfg:223
 msgid "Show top image on webpage"
 msgstr ""
 
-#: configuration/settings.cfg:226
+#: configuration/settings.cfg:231
 msgid "ID of webpage that holds top image for error pages"
 msgstr ""
 
-#: configuration/settings.cfg:230
+#: configuration/settings.cfg:235
 msgid "Initial installation date of media module (for updates)"
 msgstr ""
 
-#: configuration/settings.cfg:234
+#: configuration/settings.cfg:239
 msgid "OpenGraph description on a medium (e. g. from YouTube metadata)"
 msgstr ""
 
-#: configuration/settings.cfg:238
+#: configuration/settings.cfg:243
 msgid "OpenGraph preview image URL on a medium"
 msgstr ""
 
-#: configuration/settings.cfg:243
+#: configuration/settings.cfg:248
 msgid "OpenGraph video tags on a medium"
 msgstr ""
 
-#: configuration/settings.cfg:247
+#: configuration/settings.cfg:252
 msgid "Linked URL with placeholder for Twitch videos"
 msgstr ""
 
-#: configuration/settings.cfg:251
+#: configuration/settings.cfg:256
 msgid "Embed URL with placeholder for Twitch videos"
 msgstr ""
 
-#: configuration/settings.cfg:257
+#: configuration/settings.cfg:262
 msgid "Linked URL with placeholder for YouTube videos"
 msgstr ""
 
-#: configuration/settings.cfg:262
+#: configuration/settings.cfg:267
 msgid "Embed URL with placeholder for YouTube videos"
 msgstr ""
 
@@ -287,6 +295,10 @@ msgstr ""
 msgid "Unknown YouTube Video %s"
 msgstr ""
 
+#: media/download.inc.php:42
+msgid "Download: File %s does not exist"
+msgstr ""
+
 #: zzbrick_make/fileimport.inc.php:43
 msgid "Creation of thumbnail for medium ID %s failed."
 msgstr ""
@@ -297,10 +309,6 @@ msgstr ""
 
 #: zzbrick_make/twitch.inc.php:27
 msgid "Twitch Video %s was not found. Status: %d"
-msgstr ""
-
-#: zzbrick_request/filedownload.inc.php:55
-msgid "Download: File %s does not exist"
 msgstr ""
 
 #: zzbrick_request/medium.inc.php:69

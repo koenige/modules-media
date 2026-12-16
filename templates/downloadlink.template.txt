@@ -1,0 +1,42 @@
+# media module
+# HTML template for files of a download link
+#
+# Part of »Zugzwang Project«
+# https://www.zugzwang.org/modules/media
+#
+# @author Gustaf Mossakowski <gustaf@koenige.org>
+# @copyright Copyright © 2026 Gustaf Mossakowski
+# @license http://opensource.org/licenses/lgpl-3.0.html LGPL-3.0
+#
+<div class="downloadlink">
+%%% item description format=markdown %%%
+
+%%% if files %%%
+<table class="data">
+<thead>
+<tr>
+<th>%%% text Title %%%</th>
+<th>%%% text Filetype %%%</th>
+<th>%%% text Filesize %%%</th>
+</tr>
+</thead>
+<tbody>
+%%% loop files %%%
+<tr class="%%% loopposition uneven un %%%even">
+<td>%%% item title %%%</td>
+<td>%%% item extension format=strtoupper %%%</td>
+<td>%%% item filesize format=bytes %%%</td>
+</tr>
+%%% loop end %%%
+</tbody>
+</table>
+
+<form method="POST" action="">
+<p><input type="submit" name="download" value="%%% text "Download all files as ZIP archive (%s)" filesize_total wrap_bytes %%%"></p>
+</form>
+<p>%%% text "This link is valid until %s, %s." valid_until_date wrap_date valid_until_time %%%</p>
+
+%%% else %%%
+<p>%%% text There are no files available for download. %%%</p>
+%%% endif %%%
+</div>
