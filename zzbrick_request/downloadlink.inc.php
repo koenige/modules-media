@@ -57,6 +57,7 @@ function mod_media_downloadlink($params) {
 
 	$download['filesize_total'] = array_sum(array_column($download['files'], 'filesize'));
 	$page['title'] = $download['title'];
+	$page['dont_show_h1'] = true;
 	$page['meta'][] = ['name' => 'robots', 'content' => 'noindex, nofollow'];
 	$page['text'] = wrap_template('downloadlink', $download);
 	return $page;

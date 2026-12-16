@@ -9,6 +9,7 @@
 # @license http://opensource.org/licenses/lgpl-3.0.html LGPL-3.0
 #
 <div class="downloadlink">
+<h1>%%% item title %%%</h1>
 %%% item description format=markdown %%%
 
 %%% if files %%%
