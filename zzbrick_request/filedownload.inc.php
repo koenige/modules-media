@@ -39,60 +39,14 @@ function mod_media_filedownload($params, $settings) {
 	// get files
 	$files = mod_media_filedownload_files($params);
 
-	// get folders
-	$folders = mod_media_filedownload_folders($files);
-
-	// prepare files
-	$files_to_zip = [];
-	foreach ($files as $file_id => $file) {
-		if (!$file['extension']) {
-			// embeds
-			unset($files[$file_id]);
-			continue;
-		}
-		$filename = mf_media_filename($file, $settings['size'] ?? 'original', true);
-		if (!file_exists($filename)) {
-			wrap_error(['Download: File %s does not exist', ['values' => [$filename]]], E_USER_NOTICE);
-			unset($files[$file_id]);
-			continue;
-		}
-		$folder = dirname($file['filename']);
-		$folder = explode('/', $folder);
-		$my_folders = [];
-		while ($folder) {
-			$my_folders[] = $folders[implode('/', $folder)]['title'];
-			array_pop($folder);
-		}
-		$folder = implode('/', array_reverse($my_folders));
-		if ($folder) $folder = sprintf('%s/', $folder);
-		$local_filename = sprintf('%s%s.%s', $folder, $file['title'], $file['extension']);
-		if (!empty($settings['mode']) AND $settings['mode'] == 'flat')
-			$local_filename = str_replace('/', '_', $local_filename);
-		$files_to_zip[] = [
-			'filename' => $filename,
-			'local_filename' => $local_filename,
-			'meta' => [
-				wrap_text('Folder') => trim($folder, '/'),
-				wrap_text('Title') => $file['title'],
-				wrap_text('Description') => $file['description'],
-				wrap_text('Source') => $file['source'],
-				wrap_text('Date') => $file['date'],
-				wrap_text('Time') => $file['time'],
-				wrap_text('MD5 Hash') => $file['md5_hash'],
-			]
-		];
-	}
-
-	wrap_include('download', 'default');
-	$page = mf_default_download_restrictions($files);
-	if ($page) return $page;
-
 	$archive_filename = str_replace('/', '-', implode('/', $params));
 	$archive_filename = trim($archive_filename, '-');
 	if (!empty($_GET['q']))
 		$archive_filename .= ' '.wrap_filename($_GET['q']);
 	$archive_filename = trim($archive_filename);
-	return mf_default_download_zip($files_to_zip, $archive_filename);
+
+	wrap_include('download', 'media');
+	return mf_media_download_zip($files, $archive_filename, $settings);
 }
 
 /**
@@ -139,28 +93,4 @@ function mod_media_filedownload_files($params) {
 	);
 	$files = wrap_db_fetch($sql, 'medium_id');
 	return $files;
-}
-
-/**
- * get folder titles for all files
- *
- * @param array $files
- * @return array
- */
-function mod_media_filedownload_folders($files) {
-	$folder_idfs = [];
-	foreach ($files as $file_id => $file) {
-		$folder = dirname($file['filename']);
-		$folders = explode('/', $folder);
-		while ($folders) {
-			$folder_idfs[] = implode('/', $folders);
-			array_pop($folders);
-		}
-	}
-	$folder_idfs = array_unique($folder_idfs);
-	$sql = 'SELECT filename, title
-		FROM media
-		WHERE filename IN ("%s")';
-	$sql = sprintf($sql, implode('","', $folder_idfs));
-	return wrap_db_fetch($sql, 'filename');
 }
