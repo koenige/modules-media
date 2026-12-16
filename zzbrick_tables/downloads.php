@@ -56,6 +56,7 @@ $zz['fields'][6]['validate_msg']['>'] = 'The download period must end after it s
 $zz['fields'][7] = zzform_include('downloads-media');
 $zz['fields'][7]['title'] = 'Media';
 $zz['fields'][7]['type'] = 'subtable';
+$zz['fields'][7]['table_name'] = 'downloads_media';
 $zz['fields'][7]['min_records'] = 1;
 $zz['fields'][7]['form_display'] = 'lines';
 $zz['fields'][7]['fields'][2]['type'] = 'foreign_key';

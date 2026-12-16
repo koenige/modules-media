@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- media module\n"
-"POT-Creation-Date: 2026-12-16 10:28+0000\n"
+"POT-Creation-Date: 2026-12-16 10:45+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -21,7 +21,7 @@ msgid "Medium was cropped."
 msgstr ""
 
 #: media/download.inc.php:71
-#: zzbrick_forms/media.php:189
+#: zzbrick_forms/media.php:191
 #: zzbrick_tables/media.php:22
 #: zzbrick_tables/media.php:487
 #: zzbrick_tables/media-access.php:23
@@ -224,8 +224,8 @@ msgid "Alternative text"
 msgstr ""
 
 #: templates/mediuminfo.template.txt:45
-#: zzbrick_forms/media.php:318
-#: zzbrick_forms/media.php:332
+#: zzbrick_forms/media.php:336
+#: zzbrick_forms/media.php:350
 #: zzbrick_request/mediatags.inc.php:53
 #: zzbrick_tables/media.php:196
 msgid "Tags"
@@ -263,43 +263,43 @@ msgstr ""
 msgid "Delete medium"
 msgstr ""
 
-#: zzbrick_forms/media.php:39
+#: zzbrick_forms/media.php:41
 msgid "Coloured border: medium is published; gray border: medium is not published."
 msgstr ""
 
-#: zzbrick_forms/media.php:150
+#: zzbrick_forms/media.php:152
 #: zzbrick_tables/media-categories.php:48
 msgid "Type"
 msgstr ""
 
-#: zzbrick_forms/media.php:323
-#: zzbrick_forms/media.php:328
+#: zzbrick_forms/media.php:341
+#: zzbrick_forms/media.php:346
 #: zzbrick_request/mediatags.inc.php:53
 msgid "TOP"
 msgstr ""
 
-#: zzbrick_forms/media.php:385
+#: zzbrick_forms/media.php:403
 msgid "Gallery"
 msgstr ""
 
-#: zzbrick_forms/media.php:386
+#: zzbrick_forms/media.php:404
 msgid "Display as Gallery"
 msgstr ""
 
-#: zzbrick_forms/media.php:391
+#: zzbrick_forms/media.php:409
 msgid "Table"
 msgstr ""
 
-#: zzbrick_forms/media.php:392
+#: zzbrick_forms/media.php:410
 msgid "Display as Table"
 msgstr ""
 
-#: zzbrick_forms/media.php:400
+#: zzbrick_forms/media.php:418
 #: zzbrick_tables/downloads-media.php:23
 msgid "Download"
 msgstr ""
 
-#: zzbrick_forms/media.php:401
+#: zzbrick_forms/media.php:419
 msgid "Download files in ZIP archive"
 msgstr ""
 
@@ -346,7 +346,7 @@ msgid "Web image"
 msgstr ""
 
 #: zzbrick_tables/downloads.php:16
-#: zzbrick_tables/downloads.php:64
+#: zzbrick_tables/downloads.php:65
 msgid "Downloads"
 msgstr ""
 
@@ -378,15 +378,15 @@ msgstr ""
 msgid "Media"
 msgstr ""
 
-#: zzbrick_tables/downloads.php:70
+#: zzbrick_tables/downloads.php:71
 msgid "Last Download"
 msgstr ""
 
-#: zzbrick_tables/downloads.php:78
+#: zzbrick_tables/downloads.php:79
 msgid "Created"
 msgstr ""
 
-#: zzbrick_tables/downloads.php:85
+#: zzbrick_tables/downloads.php:86
 #: zzbrick_tables/downloads-media.php:61
 #: zzbrick_tables/media-access.php:54
 #: zzbrick_tables/media-categories.php:63

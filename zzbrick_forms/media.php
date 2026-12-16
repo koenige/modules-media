@@ -19,6 +19,8 @@ wrap_include('zzbrick_rights/access', 'media');
 $view = mf_media_mediapool_view($brick['vars'], $brick['parameter']);
 if ($view['hidden_path'])
 	$brick['local_settings']['filename_cut'] = strlen($view['hidden_path']) + 2;
+if (mf_media_mediapool_downloads($view))
+	$brick['local_settings']['no_publish'] = true;
 
 /* include media table definition */
 $zz = zzform_include('media', $brick['local_settings']);
@@ -245,6 +247,22 @@ function mf_media_mediapool_view($vars, $parameter) {
 	}
 	
 	return $view;
+}
+
+/**
+ * check if folder is inside the downloads folder
+ *
+ * files there must never be published, they are only available via download links
+ *
+ * @param array $view
+ * @return bool
+ */
+function mf_media_mediapool_downloads($view) {
+	if (empty($view['full_path'])) return false;
+	$downloads_folder = wrap_setting('media_downloads_folder');
+	if ($view['full_path'] === $downloads_folder) return true;
+	if (str_starts_with($view['full_path'], $downloads_folder.'/')) return true;
+	return false;
 }
 
 /**
