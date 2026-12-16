@@ -29,6 +29,8 @@ $zz['fields'][2]['sql'] = 'SELECT download_id, title, valid_until
 	ORDER BY valid_until DESC, title';
 $zz['fields'][2]['display_field'] = 'download';
 $zz['fields'][2]['search'] = '/*_PREFIX_*/downloads.title';
+$zz['fields'][2]['if']['where']['hide_in_form'] = true;
+$zz['fields'][2]['if']['where']['hide_in_list'] = true;
 
 $zz['fields'][3]['title'] = 'Name';
 $zz['fields'][3]['field_name'] = 'recipient';
@@ -44,7 +46,10 @@ $zz['fields'][5]['title'] = 'Personal Message';
 $zz['fields'][5]['field_name'] = 'message';
 $zz['fields'][5]['type'] = 'memo';
 $zz['fields'][5]['rows'] = 4;
-$zz['fields'][5]['explanation'] = 'Appears in the mail above the link.';
+$zz['fields'][5]['explanation'] = [
+	['Appears in the mail above the link.'],
+	['The salutation and sign-off are already included in the email!']
+];
 
 $zz['fields'][6]['title'] = 'Sent';
 $zz['fields'][6]['field_name'] = 'sent';

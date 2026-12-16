@@ -11,7 +11,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project – Media Module\n"
-"POT-Creation-Date: 2026-12-16 12:07+0000\n"
+"POT-Creation-Date: 2026-12-16 12:47+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Gustaf Mossakowski <gustaf@koenige.org>\n"
 "Language-Team: \n"
@@ -411,7 +411,7 @@ msgid "Created"
 msgstr "Erstellt"
 
 #: zzbrick_tables/downloads.php:86 zzbrick_tables/downloads-media.php:61
-#: zzbrick_tables/downloads-recipients.php:56
+#: zzbrick_tables/downloads-recipients.php:61
 #: zzbrick_tables/media-access.php:54 zzbrick_tables/media-categories.php:63
 msgid "Last update"
 msgstr "Stand"
@@ -437,23 +437,27 @@ msgstr "Vorschau"
 msgid "Recipients of Downloads"
 msgstr "Empfänger der Downloads"
 
-#: zzbrick_tables/downloads-recipients.php:33
+#: zzbrick_tables/downloads-recipients.php:35
 msgid "Name"
 msgstr "Name"
 
-#: zzbrick_tables/downloads-recipients.php:38
+#: zzbrick_tables/downloads-recipients.php:40
 msgid "E-Mail"
 msgstr "E-Mail"
 
-#: zzbrick_tables/downloads-recipients.php:43
+#: zzbrick_tables/downloads-recipients.php:45
 msgid "Personal Message"
 msgstr "Persönliche Nachricht"
 
-#: zzbrick_tables/downloads-recipients.php:47
+#: zzbrick_tables/downloads-recipients.php:50
 msgid "Appears in the mail above the link."
 msgstr "Wird in der E-Mail über dem Link angezeigt."
 
-#: zzbrick_tables/downloads-recipients.php:49
+#: zzbrick_tables/downloads-recipients.php:51
+msgid "The salutation and sign-off are already included in the email!"
+msgstr "Anrede und Grußformel sind bereits in der E-Mail enthalten!"
+
+#: zzbrick_tables/downloads-recipients.php:54
 msgid "Sent"
 msgstr "Versendet"
 
