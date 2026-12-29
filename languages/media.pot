@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Zugzwang Project -- media module\n"
-"POT-Creation-Date: 2026-12-16 12:47+0000\n"
+"POT-Creation-Date: 2026-12-28 07:52+0000\n"
 "PO-Revision-Date: \n"
 "Language-Team: \n"
 "Language: en\n"
@@ -498,6 +498,10 @@ msgstr ""
 
 #: zzbrick_tables/media.php:172
 msgid "The filename will be used as a default if nothing is entered."
+msgstr ""
+
+#: zzbrick_tables/media.php:176
+msgid "Code"
 msgstr ""
 
 #: zzbrick_tables/media.php:189
